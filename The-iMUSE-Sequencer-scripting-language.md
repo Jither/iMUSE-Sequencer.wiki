@@ -3,7 +3,7 @@ A large part of iMUSE is its integration with SCUMM. The simplest part of this a
 
 The third, more complex, integration is **markers** and the **queue**. Markers are basically cuepoints in the MIDI data. The queue is used for queuing iMUSE commands to be executed when a specific marker is hit.
 
-SCUMM's response to markers is so diverse from place to place that it wouldn't make sense to hardcode into the sequencer. Also, many of the classic iMUSE pieces consist of multiple MIDI chunks in the game data being stringed together through hooks and markers. With the current command line interface, specifying to load multiple MIDI files could quickly become cumbersome.
+SCUMM's use of the queue is so diverse from place to place that it wouldn't make sense to hardcode into the sequencer. Also, many of the classic iMUSE pieces consist of multiple MIDI chunks in the game data being stringed together through hooks and markers. With the current command line interface, specifying to load multiple MIDI files could quickly become cumbersome.
 
 Hence, the iMUSE Sequencer scripting language (pending a better name).
 
