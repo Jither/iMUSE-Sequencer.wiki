@@ -106,4 +106,4 @@ This might e.g. look like:
         measure 20 beat 2 tick 240: enter-bar      ; more verbose version of "time 82.240"
     }
 
-`action ... during woodtick-theme`, by the way, indicates that this action should only be active while woodtick-theme is playing. This is due to the iMUSE queue being rather fickle: It *is* indeed a queue, and if you enqueue a trigger for a sound while it's not playing, and there isn't anything in place to *start* it playing, then it will never be reached, and later queue items won't be reached either.
+`action ... during woodtick-theme`, by the way, indicates that this action should only be active while woodtick-theme is playing. This is due to the iMUSE queue being rather fickle: It *is* indeed a queue, and if you enqueue a trigger for a sound while it's not playing, and there isn't anything in place to *start* it playing, then the marker will never be reached, the trigger will never be triggered, and later triggers in the queue won't be triggered either, because they have to wait for the first trigger to dequeue.
