@@ -13,7 +13,7 @@ The language is very inspired by SCUMM - because why the heck not. As such, it w
 The SCUMM syntax is somewhat similar to C with a dash of Lisp and Pascal. Here are some of the unconventional features:
 
 * Like Lisp, and unlike most other languages, SCUMM allows hyphens in keywords and identifiers - e.g. `woodtick-theme`. This brings with it some limitations:
-  * In order to disambiguate subtraction (`apples-oranges`) and an identifier with a dash in it, the original SCUMM compilers checked against known keywords and identifiers. ISSL (let's call it that for now) instead requires a space between an identifier and a minus: `apples - oranges`.
+  * In order to distinguish a subtraction (`apples-oranges`) from an identifier with a dash in it, the original SCUMM compilers checked against known keywords and identifiers. ISSL (let's call it that for now) instead requires a space between an identifier and a minus: `apples - oranges`.
   * While SCUMM does have operators for increment and decrement (`++` and `--`), they are only allowed as *prefix* (e.g. `++x`). Why? Because `x--` is a valid identifier. This could also be fixed with a space between identifier and operator. I elected not to.
 
 * SCUMM's loops have semantics closer to Pascal (or BASIC) than to most other languages. Specifically:
