@@ -1,5 +1,5 @@
 # Background
-A large part of iMUSE is its integration with SCUMM. The simplest part of this are loops and "hooks". **Loops** can be defined through iMUSE messages in the MIDI data - and a SCUMM script can clear the loop. **Hooks** are a different kind of iMUSE message, which can define jumps, transposition (of a single part or the entire piece), enabling/disabling of parts (instruments), program changes, or change of volume.
+A large part of iMUSE is its integration with SCUMM. The simplest part of this are loops and "hooks". **Loops** can be defined through iMUSE messages in the MIDI data - and a SCUMM script can clear the loop. **Hooks** are a different kind of iMUSE message, which can define jumps, transposition (of a single part or the entire piece), enabling/disabling of parts (instruments), program changes, or change of volume. These will be triggered when SCUMM sets e.g. the active jump hook to their ID. (They can also trigger unconditionally, if their ID is 0).
 
 The third, more complex, integration is **markers** and the **queue**. Markers are basically cuepoints in the MIDI data. The queue is used for queuing iMUSE commands to be executed when a specific marker is hit.
 
