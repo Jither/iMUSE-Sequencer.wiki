@@ -30,6 +30,7 @@ A SCUMM script had a number of declarative sections - declaring a room's sounds,
 
 So, here is an example ISSL script (anything here may change during development):
 
+    ; Definition of constants
     define woodtick-theme       = 0
     define bar-theme            = 1
     define cartographers-theme  = 2
@@ -37,7 +38,7 @@ So, here is an example ISSL script (anything here may change during development)
     define inn-theme            = 4
     define woodshop-theme       = 5
 
-    ; This is actually verbatim the way SCUMM defines sounds for a room - here it's used to indicate
+    ; This is actually verbatim the way SCUMM defined sounds for a room - here it's used to indicate
     ; to the sequencer what files to load and give each an ID for later reference.
     sounds
     {
@@ -66,7 +67,15 @@ So, here is an example ISSL script (anything here may change during development)
         }
     }
 
-`trigger` may be renamed to `action`, because `trigger` is actually the original term for what we're putting in the queue above. The only place in ISSL that is currently intended to allow actual scripting, rather than declarations, is inside actions. You can think of them as functions in a conventional programming language. This is also why `shortcut is a` will likely change: It makes more sense to define this outside the action, since the intention is for actions to not only be callable through keypresses (or mouse clicks when/if a graphical as opposed to console based GUI shows up), but also make them callable at a specific time during playback - in order to allow non-interactive recording to a "rendered" MIDI file. This might e.g. look like:
+`name is 'Enter Bar' is straight out of SCUMM's syntax for naming objects. Here it's used for giving a display name (for e.g. a menu) to the trigger. Of course, because `is` is just an alias for `=`, it could be `name = 'Enter Bar'`.
+
+`jump-to` is an iMUSE command, of which there are quite a few. The script above shows a verbose version of the call - many of the words are basically parameter names and can be left out, yielding:
+
+    jump-to woodtick-theme random(1,5) 4 400
+
+It's probably worth noting that unlike much of the rest, this syntax bears *no* resemblance to how triggers were actually declared in the original SCUMM - iMUSE was never a first class citizen in the SCUMM language.
+
+`trigger` may be renamed to `action`, because `trigger` is actually the original term for the list of commands we're putting in the queue above. Actions are the only place in ISSL that is currently intended to allow actual imperative scripting, rather than declarations. Although not shown above, scripting can be both outside and inside the `enqueue` statement (e.g. for enqueueing triggers conditionally). You can think of actions as functions in a conventional programming language. This is also why `shortcut is a` will likely change: It makes more sense to define this outside the action, since the intention is for actions to not only be callable through keypresses (or mouse clicks when/if a graphical as opposed to console based GUI shows up), but also make them callable at a specific time during playback - in order to allow non-interactive recording to a "rendered" MIDI file. This might e.g. look like:
 
     action enter-bar during woodtick-theme
     {
