@@ -55,14 +55,14 @@ So, here is an example ISSL script (anything here may change during development)
         'woodshop'  woodshop-theme
     }
 
-    trigger during woodtick-theme                           ; I may rename "trigger" to "action"
+    trigger during woodtick-theme                       ; I may rename "trigger" to "action"
     {
         name is 'Enter Bar'
-        shortcut is a                                       ; This will likely change - intended for defining shortcut keys for triggers
+        shortcut is a                                   ; This will likely change - defines shortcut keys for triggers
         
         enqueue woodtick-theme marker 0
         {
-            jump-to woodtick-theme track random(1,5) \      ; Just an example of a command spanning multiple lines by way of backslash
+            jump-to woodtick-theme track random(1,5) \  ; Just an example of a command spanning multiple lines by way of backslash
                 beat 4 tick 400
         }
         enqueue woodtick-theme marker 1
