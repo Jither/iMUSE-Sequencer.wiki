@@ -1,0 +1,1 @@
+A few pages documenting various aspects of the iMUSE Sequencer during development.
