@@ -62,7 +62,7 @@ So, here is an example ISSL script (anything here may change during development)
         
         enqueue woodtick-theme marker 0
         {
-            jump-to woodtick-theme track random(1,5) \  ; Just an example of a command spanning multiple lines by way of backslash
+            jump-to woodtick-theme track random(1,5) \  ; Example of command spanning multiple lines by way of backslash
                 beat 4 tick 400
         }
         enqueue woodtick-theme marker 1
@@ -72,7 +72,7 @@ So, here is an example ISSL script (anything here may change during development)
         }
     }
 
-`name is 'Enter Bar' is straight out of SCUMM's syntax for naming objects. Here it's used for giving a display name (for e.g. a menu) to the trigger. Of course, because `is` is just an alias for `=`, it could be `name = 'Enter Bar'`. `name` is just a built-in variable tied to the trigger.
+`name is 'Enter Bar'` is straight out of SCUMM's syntax for naming objects. Here it's used for giving the trigger a display name (for e.g. a menu). Of course, because `is` is just an alias for `=`, it could be `name = 'Enter Bar'`. `name` is just a built-in variable tied to the trigger.
 
 `jump-to` is an iMUSE command, of which there are quite a few. The script above shows a verbose version of the call - many of the words are basically parameter names and can be left out, yielding:
 
