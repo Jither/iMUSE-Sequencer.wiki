@@ -31,6 +31,8 @@ The SCUMM syntax is somewhat similar to C with a dash of Lisp and Pascal. Here a
 
 * Notably, there are no statement separators or terminators. Newline generally doesn't function as a statement separator either (a la e.g. Javascript). The one exception I can think of is that commands (calls) will end at a line break, unless the line break is escaped with a backslash (`\`). Yes, this means that the example below can actually be written on a single line and parse the same - except for the `stop-music`/`start-music` commands, which would be parsed as a single command if placed on the same line.
 
+Specific to ISSL, braces around blocks of statements (in e.g. an `if` statement or `for` loop) are *required*, even if there's only a single statement.
+
 A SCUMM script had a number of declarative sections - declaring a room's sounds, objects etc. - the same goes for ISSL.
 
 So, here is an example ISSL script (anything here may change during development):
@@ -80,7 +82,13 @@ So, here is an example ISSL script (anything here may change during development)
 
 It's probably worth noting that unlike much of the rest, this syntax bears *no* resemblance to how triggers were actually declared in the original SCUMM - although it does look quite a bit like other SCUMM commands. iMUSE was never a first class citizen in the SCUMM language.
 
-`trigger` may be renamed to `action`, because `trigger` is actually the original term for the list of commands we're putting in the queue above. Actions are the only place in ISSL that is currently intended to allow actual imperative scripting, rather than declarations. Although not shown above, scripting can be both outside and inside the `enqueue` statement (e.g. for enqueueing triggers conditionally). You can think of actions as functions in a conventional programming language. This is also why `shortcut is a` will likely change: It makes more sense to define this outside the action, since the intention is for actions to not only be callable through keypresses (or mouse clicks when/if a graphical as opposed to console based GUI shows up), but also make them callable at a specific time during playback - in order to allow non-interactive recording to a "rendered" MIDI file. This might e.g. look like:
+`trigger` may be renamed to `action`, because `trigger` is actually the original term for the list of commands we're putting in the queue above.
+
+Actions are the only place in ISSL that is currently intended to allow actual imperative scripting, rather than declarations. Although not shown above, scripting can be both outside and inside the `enqueue` statement (e.g. for enqueueing triggers conditionally).
+
+You can think of actions as functions in a conventional programming language. This is also why `shortcut is a` will likely change: It makes more sense to define this outside the action, since the intention is for actions to not only be callable through keypresses (or mouse clicks when/if a graphical as opposed to console based GUI shows up), but also make them callable at a specific time during playback - in order to allow non-interactive recording to a "rendered" MIDI file.
+
+This might e.g. look like:
 
     action enter-bar during woodtick-theme
     {
