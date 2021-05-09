@@ -16,7 +16,7 @@ The SCUMM syntax is somewhat similar to C with a dash of Lisp and Pascal. Here a
   * In order to distinguish a subtraction (`apples-oranges`) from an identifier with a dash in it, the original SCUMM compilers checked against known keywords and identifiers. ISSL (let's call it that for now) instead requires a space between an identifier and a minus: `apples - oranges`.
   * While SCUMM does have operators for increment and decrement (`++` and `--`), they are only allowed as *prefix* (e.g. `++x`). Why? Because `x--` is a valid identifier. This could also be fixed with a space between identifier and operator. I elected not to.
 
-* SCUMM's loops have semantics closer to Pascal (or BASIC) than to most other languages. Specifically:
+* SCUMM's loops have syntax and semantics closer to Pascal (or BASIC) than to most other languages. Specifically:
   * The `for` loop is declared as e.g. `for x = 1 to 5 ++`. Note the increment operator at the end, which is not seen in most (if any) other languages - it can obviously be replaced with `--` for decrement, e.g. `for y = 5 to 1 --`. In ISSL, `++` is optional (increment used by default).
   * Instead of a `do/while` loop, you'll find a `do/until` loop, more reminiscent of Pascal's `repeat/until`.
 
